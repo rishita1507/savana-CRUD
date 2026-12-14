@@ -134,3 +134,26 @@ function onRead(arr) {
 onRead(products);
 
 
+// create
+function onAdd(e){
+    e.preventDefault()
+
+    let obj={
+        productName:productNameControl.value,
+        productPrice:productPriceControl.value,
+        productCategory:productCategoryControl.value,
+        productSize:productSizeControl.value,
+        productStock:productStockControl.value,
+        productImage:productImageControl.value,
+        productDescription:productDescriptionControl.value,
+        productId:crypto.randomUUID()
+    
+    }
+    console.log(obj)
+    products.push(obj)
+    productForm.reset()
+    onRead(products)
+
+}
+productForm.addEventListener("submit",onAdd)
+
