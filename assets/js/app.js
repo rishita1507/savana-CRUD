@@ -157,3 +157,70 @@ function onAdd(e){
 }
 productForm.addEventListener("submit",onAdd)
 
+// Edit
+function onEdit(ele){
+    let Edit_Id=ele.getAttribute("data-id")
+    console.log(Edit_Id)
+    let Edit_Obj=products.find(e=>{
+        return e.productId == Edit_Id
+    })
+    productNameControl.value=Edit_Obj.productName,
+    productPriceControl.value=Edit_Obj.productPrice,
+    productCategoryControl.value=Edit_Obj.productCategory,
+    productSizeControl.value=Edit_Obj.productSize,
+    productStockControl.value=Edit_Obj.productStock,
+    productImageControl.value=Edit_Obj.productImage,
+    productDescriptionControl.value=Edit_Obj.productDescription
+    console.log(Edit_Obj)
+
+    addBtn.classList.add('d-none')
+    updateBtn.classList.remove('d-none')
+    productForm.setAttribute('edit-id',Edit_Id)
+
+    productForm.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+});
+
+}
+
+// update 
+function onUpdate(){
+    let update_Id=productForm.getAttribute('edit-id')
+    console.log(update_Id)
+
+    let update_obj={
+        productId:update_Id,
+        productName:productNameControl.value,
+        productPrice:productPriceControl.value,
+        productCategory:productCategoryControl.value,
+        productSize:productSizeControl.value,
+        productStock:productStockControl.value,
+        productImage:productImageControl.value,
+        productDescription:productDescriptionControl.value
+
+    }
+    console.log(update_obj)
+    let getIndex=products.findIndex(e=>{
+        return e.productId == update_Id
+    })
+
+     products[getIndex]=update_obj
+     productForm.reset()
+     onRead(products)
+     addBtn.classList.remove('d-none')
+     updateBtn.classList.add('d-none')
+     productForm.setAttribute('edit-id')
+
+     productForm.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+});
+
+
+     
+
+}
+updateBtn.addEventListener('click',onUpdate)
+
+
