@@ -167,6 +167,7 @@ function onRemove(ele){
             return p.productId == remove_Id
         })
         products.splice(removeIndex,1)
+        saveData()
         onRead(products)
     }
 }
