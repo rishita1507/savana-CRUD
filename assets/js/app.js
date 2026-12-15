@@ -157,3 +157,16 @@ function onAdd(e){
 }
 productForm.addEventListener("submit",onAdd)
 
+// remove
+function onRemove(ele){
+    let getconfirm= confirm('Are you sure?')
+    if(getconfirm){
+        let remove_Id=ele.getAttribute('data-id')
+        console.log(remove_Id)
+        let removeIndex=products.findIndex(p=>{
+            return p.productId == remove_Id
+        })
+        products.splice(removeIndex,1)
+        onRead(products)
+    }
+}
