@@ -207,6 +207,7 @@ function onUpdate(){
 
      products[getIndex]=update_obj
      productForm.reset()
+     saveData()
      onRead(products)
      addBtn.classList.remove('d-none')
      updateBtn.classList.add('d-none')
