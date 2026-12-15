@@ -62,34 +62,15 @@ let products = [
         productDescription: "Comfortable sneakers for everyday wear."
     }
 ];
-
-// function onRead(arr){
-//     let result=''
-//     arr.forEach((ele,i)=>{
-//         result+=`
-//         <tr id="${ele.productId}">
-//         <td>${i+1}</td>
-//         <td>${ele.productName}</td>
-//         <td>${ele.productPrice}</td>
-//         <td>${ele.productCategory}</td>
-//         <td>${ele.productSize}</td>
-//         <td>${ele.productStock}</td>
-//         <td>${ele.productImage}</td>
-//         <td>${ele.productDescription}</td>
-//         <td>
-//         <button class="btn btn-sm btn-outline" data-id="${ele.productId}" onclick="onEdit(this)">
-//         </td>
-//         <td>
-//         <button class="btn btn-sm btn-outline" data-id="${ele.productId}" onclick="onRemove(this)">
-//         </td>
-//         </tr>
-//         `
-//     })
-
-// productContainer.innerHTML=result;
-// }
-// onRead(products)
-
+if (localStorage.getItem('products')){
+    products=JSON.parse(localStorage.getItem('products'))
+}
+else{
+    localStorage.setItem('products',JSON.stringify(products))
+}
+function saveData(){
+     localStorage.setItem('products',JSON.stringify(products))
+}
 
 function onRead(arr) {
     let result = '';
