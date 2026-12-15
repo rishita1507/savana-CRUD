@@ -152,6 +152,7 @@ function onAdd(e){
     console.log(obj)
     products.push(obj)
     productForm.reset()
+    saveData()
     onRead(products)
 
 }
